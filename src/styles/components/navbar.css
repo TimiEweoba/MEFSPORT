@@ -1,0 +1,195 @@
+/* =========================================================
+   MEFSPORTS – Component: Navigation
+   ========================================================= */
+.navbar {
+  background: var(--color-off-white);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 33px; /* height of topbar */
+  z-index: var(--z-nav);
+  transition: box-shadow var(--transition-base),
+              background var(--transition-base);
+}
+
+.navbar--scrolled {
+  box-shadow: var(--shadow-md);
+  background: rgba(245,246,241,0.97);
+  backdrop-filter: blur(10px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: 64px;
+}
+
+/* ── Logo ── */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.navbar__logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--color-dark);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__logo-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.navbar__wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-dark);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.navbar__wordmark span {
+  color: var(--color-green);
+}
+
+/* ── Desktop nav links ── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.navbar__link {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-dark-text);
+  padding: 0.5rem 0.875rem;
+  position: relative;
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0.875rem;
+  right: 0.875rem;
+  height: 2px;
+  background: var(--color-green);
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+}
+
+.navbar__link:hover {
+  color: var(--color-green);
+}
+.navbar__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── CTA ── */
+.navbar__cta {
+  flex-shrink: 0;
+}
+
+/* ── Hamburger ── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--space-2);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-dark);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.navbar__hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.navbar__hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile menu ── */
+.navbar__mobile {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-off-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4) 0;
+  animation: slideDown var(--transition-base) ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.navbar__mobile.is-open {
+  display: block;
+}
+
+.navbar__mobile-link {
+  display: block;
+  padding: 0.75rem var(--container-pad);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-dark-text);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.navbar__mobile-link:last-child {
+  border-bottom: none;
+}
+.navbar__mobile-link:hover {
+  background: var(--color-surface);
+  color: var(--color-green);
+}
+
+.navbar__mobile-cta {
+  margin: var(--space-4) var(--container-pad) var(--space-2);
+  display: block;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .navbar__links { gap: 0; }
+  .navbar__link { padding: 0.5rem 0.6rem; font-size: var(--text-xs); }
+}
+
+@media (max-width: 900px) {
+  .navbar__links,
+  .navbar__cta { display: none; }
+  .navbar__hamburger { display: flex; }
+  .navbar { position: sticky; top: 33px; }
+}
